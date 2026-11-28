@@ -10,9 +10,25 @@ const campus = {
   walkingRoutes: []
 };
 
+// Planning estimates based on building proximity on the Carleton campus map.
+const libraryWalkMinutes = {
+  "Mackenzie Building": 4,
+  "Canal Building": 5,
+  "MacOdrum Library": 2,
+  "Paterson Hall": 3,
+  "Nideyinàn": 5,
+  "Nicol Building": 6
+};
+
+const librarySpot = campus.studySpots[0];
+const estimatedRoutes = Object.entries(libraryWalkMinutes).flatMap(([building, minutes]) => [
+  {from: building, to: librarySpot.name, minutes, estimated: true},
+  {from: librarySpot.name, to: building, minutes, estimated: true}
+]);
+
 const demoCampus = {
   studySpots: [
-    campus.studySpots[0],
+    librarySpot,
     {name: "Demo study nook", building: "Paterson Hall", access: "drop-in", outlets: true, quiet: true, fictional: true}
   ],
   walkingRoutes: [
@@ -25,17 +41,21 @@ const demoCampus = {
 
 function recommend(data, search) {
   const duration = Math.floor((search.end - search.now) / 60000);
-  const walk = (from, to) => data.walkingRoutes.find(route => route.from === from && route.to === to)?.minutes;
+  const routes = [...data.walkingRoutes, ...estimatedRoutes];
+  const walk = (from, to) => routes.find(route => route.from === from && route.to === to);
   const options = data.studySpots
     .filter(spot => spot.access === "drop-in" && (!search.quiet || spot.quiet === true) && (!search.outlets || spot.outlets === true))
     .map(spot => {
       const inbound = walk(search.origin, spot.name);
       const outbound = walk(spot.name, search.destination);
-      if (inbound == null || outbound == null) return {spot, minutes: null};
+      if (!inbound || !outbound) return {spot, minutes: null};
       return {
-        spot, inbound, outbound,
-        minutes: duration - inbound - outbound - 5,
-        leave: new Date(search.end.getTime() - (outbound + 5) * 60000)
+        spot,
+        inbound: inbound.minutes,
+        outbound: outbound.minutes,
+        estimated: Boolean(inbound.estimated || outbound.estimated),
+        minutes: duration - inbound.minutes - outbound.minutes - 5,
+        leave: new Date(search.end.getTime() - (outbound.minutes + 5) * 60000)
       };
     });
   return {

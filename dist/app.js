@@ -26,13 +26,13 @@ function mapLink() {
   return link;
 }
 
-function card({spot, minutes, leave, inbound, outbound}) {
+function card({spot, minutes, leave, inbound, outbound, estimated}) {
   const element = node("article", "", "card");
   element.append(node("h3", spot.name), node("p", spot.building, "meta"));
   if (minutes !== null) {
     const estimate = node("div", "", "estimate");
-    estimate.append(node("span", minutes + " min to study", "minutes"), node("strong", "Leave by " + localTime(leave)));
-    element.append(estimate, node("p", inbound + " min walk there · " + outbound + " min to class · 5 min arrival buffer", "meta"));
+    estimate.append(node("span", (estimated ? "About " : "") + minutes + " min to study", "minutes"), node("strong", "Leave by " + localTime(leave)));
+    element.append(estimate, node("p", (estimated ? "Estimated walks · " : "") + inbound + " min walk there · " + outbound + " min to class · 5 min arrival buffer", "meta"));
   } else if (activeSearch) {
     element.append(node("p", "Study time unavailable until both walks are measured.", "meta"));
   }
@@ -59,6 +59,7 @@ function render() {
     return;
   }
   const {matches, untimed} = recommend(demoNow ? demoCampus : campus, activeSearch);
+  if (!demoNow) results.append(node("p", "Walking times are rough estimates. Allow extra time for your route.", "note"));
   el("summary").textContent = matches.length + (matches.length === 1 ? " timed match" : " timed matches");
   if (demoNow) results.append(node("p", "Demo mode · Simulated walking times and one fictional study spot.", "note"));
   if (!matches.length) {
@@ -134,7 +135,7 @@ function reply(question) {
     if (!search()) return {message: "Review the planner fields and try again."};
     const {matches} = recommend(data, activeSearch);
     return {message: matches.length
-      ? "Updated your search. " + matches.map(({spot, minutes}) => spot.name + " gives you " + minutes + " min to study.").join(" ")
+      ? "Updated your search. " + matches.map(({spot, minutes, estimated}) => spot.name + " gives you " + (estimated ? "about " : "") + minutes + " min to study.").join(" ")
       : "Updated your search. There are no timed matches for that window."};
   }
   if (/^(?:which|what|does|do|are there|any|show|find|is there|where|how|can)\b/.test(q) && /\b(outlets?|quiet)\b/.test(q)) {
@@ -150,7 +151,7 @@ function reply(question) {
   }
   if (/^(?:what|which|where|how|show|find|compare)\b/.test(q) && /\b(study spots?|study|walking times?|walks?)\b/.test(q)) {
     return {message: available.matches.length
-      ? available.matches.map(({spot, minutes, leave}) => spot.name + " · " + minutes + " min to study. Leave by " + localTime(leave) + ".").join("\n")
+      ? available.matches.map(({spot, minutes, leave, estimated}) => spot.name + " · " + (estimated ? "about " : "") + minutes + " min to study. Leave by " + localTime(leave) + ".").join("\n")
       : spots.length ? spots.map(spot => spot.name).join(", ") + ". Walking times for this search are unavailable." : "There are no study spots that match the current search."};
   }
   return {message: "I can help you find a study spot, compare walking times, check amenities, or get directions to a listed spot."};
