@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Find a Carleton study spot that fits before your next class.">
+<title>Free Until Class</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="campus.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="./"><span class="logo" aria-hidden="true">◷</span> Free Until Class</a><a href="https://carleton.ca/campus-map/" target="_blank" rel="noopener">Campus map</a></div></header>
+<main>
+<section class="intro">
+<div class="eyebrow">CARLETON UNIVERSITY</div>
+<h1>Make the gap count<span>.</span></h1>
+<p>Find a place to study and know when to leave for class.</p>
+</section>
+<div class="workspace">
+<div>
+<section class="panel planner" aria-labelledby="plan-title">
+<h2 id="plan-title">Plan your study break</h2>
+<form id="planner">
+<div class="fields">
+<label>I'm at<select id="origin" required></select></label>
+<label>My next class is in<select id="destination" required></select></label>
+<label>Class starts at<input id="start" type="time" required></label>
+</div>
+<div class="filters">
+<label class="chip quiet"><input id="quiet" type="checkbox"> Quiet</label>
+<label class="chip outlets"><input id="outlets" type="checkbox"> Outlets</label>
+</div>
+<button class="primary search">Find study spots</button>
+</form>
+</section>
+<div class="result-head"><div><h2>Study spots</h2><div id="summary" role="status"></div></div><button type="button" id="demo" class="secondary">Try a 40-minute demo</button></div>
+<div id="results"></div>
+</div>
+<aside class="panel assistant" aria-labelledby="assistant-title">
+<div class="assistant-head"><h2 id="assistant-title"><span aria-hidden="true">✦</span> Campus assistant</h2><button type="button" id="toggle" aria-expanded="true" aria-controls="assistant-body">Hide</button></div>
+<div id="assistant-body">
+<div id="messages" role="log" aria-label="Conversation" tabindex="0"><p class="message">Ask me about study spots, amenities, directions, or how a shorter break changes your search.</p></div>
+<div class="suggestions"><button type="button">Which spots have outlets?</button><button type="button">What if I have 20 minutes?</button><button type="button">Show directions</button></div>
+<form id="chat"><input id="question" aria-label="Ask the campus assistant" placeholder="Ask about study spots…" required maxlength="200"><button class="primary">Send</button></form>
+</div>
+</aside>
+</div>
+<footer>Free Until Class <span>Carleton student hackathon project</span></footer>
+</main>
+</body>
+</html>
