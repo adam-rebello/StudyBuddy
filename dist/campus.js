@@ -1,6 +1,6 @@
 const campus = {
   campusMapUrl: "https://carleton.ca/campus-map/",
-  buildings: ["Mackenzie Building", "Canal Building", "MacOdrum Library", "Paterson Hall", "Nideyinàn"],
+  buildings: ["Mackenzie Building", "Canal Building", "MacOdrum Library", "Paterson Hall", "Nideyinàn", "Nicol Building"],
   studySpots: [
     {name: "Library tunnel entrance study area", building: "MacOdrum Library", landmark: "Level 1, by the tunnel entrance", access: "drop-in", hours: "24/7", outlets: true, quiet: null},
     {name: "Canal 2103", building: "Canal Building", access: "booking required", outlets: null, quiet: null},
