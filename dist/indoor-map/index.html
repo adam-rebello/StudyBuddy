@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indoor map · Free Until Class</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="map.css">
+<script defer src="data.js"></script>
+<script defer src="map.js"></script>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="../index.html"><span class="logo" aria-hidden="true">◷</span> Free Until Class</a><nav class="nav" aria-label="Main navigation"><a href="../index.html">Study finder</a><a href="index.html" aria-current="page">Indoor map</a></nav></div></header>
+<main>
+<section class="intro map-intro">
+<div class="eyebrow">CARLETON UNIVERSITY</div>
+<h1>Indoor map<span>.</span></h1>
+<p>Explore floor plans and locate designated study rooms.</p>
+</section>
+<p class="note">Occupancy, seat counts, noise and amenities are simulated. Reports reset on reload. Floor plans are simplified and are not to scale.</p>
+<div class="map-layout">
+<section class="panel map-panel" aria-label="Floor plan">
+<div class="map-controls">
+<label>Building<select id="building"></select></label>
+<label>Floor<select id="floor"></select></label>
+</div>
+<div class="drawing">
+<svg id="plan" aria-label="Interactive floor plan"></svg>
+<div class="zoom">
+<button id="zoom-in" aria-label="Zoom in">+</button>
+<button id="zoom-out" aria-label="Zoom out">−</button>
+<button id="reset-view" aria-label="Reset map view">↺</button>
+</div>
+</div>
+<div class="map-caption"><span>Select a study room or zoom in to pan.</span> <output id="scale">100%</output></div>
+<div class="map-legend" aria-label="Simulated occupancy legend"><span class="chip available">Available</span><span class="chip busy">Busy</span><span class="chip full">Full</span><span class="chip unknown">Unknown or reference room</span></div>
+</section>
+<aside class="map-sidebar">
+<section class="panel map-panel">
+<h2>Designated study rooms</h2>
+<div id="room-list" class="room-list"></div>
+</section>
+<section class="panel map-panel" aria-labelledby="room-title">
+<div id="room-detail" aria-live="polite"><h2 id="room-title">Room details</h2></div>
+<form id="report" hidden>
+<label>Simulated occupancy<select id="reported-status"><option value="available">Available</option><option value="busy">Busy</option><option value="full">Full</option></select></label>
+<button class="primary">Save demo report</button>
+</form>
+</section>
+</aside>
+</div>
+<footer><span>Floor plan references and room listings</span><div class="nav"><a href="https://assets.swoogo.com/uploads/5358792-68279f9fceb23.pdf" target="_blank" rel="noopener">Floor plan source</a><a href="https://students.carleton.ca/2026/09/02/study-spaces-on-campus-fall-2026/" target="_blank" rel="noopener">Carleton study spaces</a></div></footer>
+</main>
+</body>
+</html>
