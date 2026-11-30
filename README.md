@@ -3,7 +3,7 @@ Less Searching. More Studying. Base 44 Hackathon
 
 StudyBuddy helps Carleton students find a place to study between classes and decide when to leave.
 
-[Open the live app](https://free-until-class-carleton.fancygrove31.chatgpt.site)
+[Open the live app](https://studybuddy-campus.vercel.app/)
 
 ## Run locally
 
@@ -23,7 +23,7 @@ Open `dist/index.html` in your browser. The app runs from the supplied files wit
 | Campus data | The team's starter JSON is stored as JavaScript data in [`dist/campus.js`](dist/campus.js). |
 | Campus Assistant | Browser-based JavaScript rules recognize supported questions and reuse the same finder logic. |
 | Indoor map | SVG and JavaScript render five schematic floors across Canal, Nicol, and Richcraft. |
-| Hosting and source | OpenAI Sites hosts the public app. GitHub stores the source. |
+| Hosting and source | Vercel hosts the live demo. GitHub stores the source code.
 
 ## Data notes
 
