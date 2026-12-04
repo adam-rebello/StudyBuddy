@@ -4,7 +4,7 @@
 
 StudyBuddy helps Carleton students find a place to study between classes and tells them when to leave so they make it to their next class on time.
 
-Built for the **Base 44 Hackathon**.
+🏆 **Winner, Campus Pet Peeve track** at [BYOB 2026: Build Yourself on Base44](https://byob2026projects.base44.app/projects/6b0a2e3ec98d097605036c5b), a one-night student hackathon for Carleton and uOttawa students held at uOttawa on November 27, 2026. The track asked teams to fix something that annoys them at their school.
 
 **[Open the live app →](https://studybuddy-campus.vercel.app/)**
 
@@ -50,6 +50,14 @@ Open `dist/index.html` in your browser. There's no build step, no dependencies a
 | Campus assistant | Browser-side JavaScript rules recognize supported questions and reuse the same finder logic. |
 | Indoor map | SVG and JavaScript render five schematic floors across Canal, Nicol and Richcraft. |
 | Hosting | Vercel hosts the live demo. |
+
+## Team
+
+Built by **Three Musketeers**:
+
+- Adam Rebello ([@adam-rebello](https://github.com/adam-rebello))
+- Shifat Ghazi ([@shifatghazi](https://github.com/shifatghazi))
+- Siddig Ahmed ([@Siddigz](https://github.com/Siddigz))
 
 ## Data notes
 
