@@ -53,8 +53,6 @@ Open `dist/index.html` in your browser. There's no build step, no dependencies a
 
 ## Team
 
-Built by **Three Musketeers**:
-
 - Adam Rebello ([@adam-rebello](https://github.com/adam-rebello))
 - Shifat Ghazi ([@shifatghazi](https://github.com/shifatghazi))
 - Siddig Ahmed ([@Siddigz](https://github.com/Siddigz))
